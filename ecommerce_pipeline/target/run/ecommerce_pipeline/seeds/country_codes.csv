@@ -1,0 +1,13 @@
+
+    
+    
+    
+    create table "ecommerce"."main"."country_codes" ("country_code" text,"country_name" text)
+  ;
+    -- dbt seed --
+    
+          COPY "ecommerce"."main"."country_codes" FROM '/home/andres/projects/dbtusecases/ecommerce_pipeline/seeds/country_codes.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

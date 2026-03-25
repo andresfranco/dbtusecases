@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Fact table containing all orders and total payments.
+    columns:
+      - name: order_id
+        description: Primary key for the order.
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Foreign key to the dim_customers table.
+      - name: amount
+        description: Total amount paid across all payment methods.
+
+  - name: dim_customers
+    description: Dimension table containing information about customers.
+    columns:
+      - name: customer_id
+        description: Primary key for the customer.
+        tests:
+          - unique
+          - not_null
+          
+  - name: fct_daily_revenue
+    description: Daily aggregated revenue from completed orders.
+    columns:
+      - name: order_date
+        tests:
+          - unique
+          - not_null

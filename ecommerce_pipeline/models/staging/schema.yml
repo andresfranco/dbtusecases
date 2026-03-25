@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Staging customer data.
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+          
+  - name: stg_orders
+    description: Staging order data.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+          
+  - name: stg_payments
+    description: Staging payment data.
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null
+      - name: payment_method
+        tests:
+          - accepted_values:
+              values: ['credit_card', 'bank_transfer', 'gift_card']

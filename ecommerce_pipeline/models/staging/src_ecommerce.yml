@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: ecommerce
+    description: Raw CSV data files acting as our source database.
+    tables:
+      - name: raw_customers
+        description: Raw customer data.
+        meta:
+          external_location: 'data/raw_customers.csv'
+      - name: raw_orders
+        description: Raw order data.
+        meta:
+          external_location: 'data/raw_orders.csv'
+      - name: raw_payments
+        description: Raw payment data.
+        meta:
+          external_location: 'data/raw_payments.csv'

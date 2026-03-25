@@ -1,0 +1,11 @@
+{
+    "duckdb.databases": [
+        {
+            "alias": "ecommerce",
+            "type": "file",
+            "path": "/home/andres/projects/dbtusecases/ecommerce_pipeline/ecommerce.duckdb",
+            "attached": false
+        }
+    ],
+    "duckdb.defaultDatabase": "memory"
+}
